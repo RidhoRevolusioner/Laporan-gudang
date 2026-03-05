@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Stok Gudang</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+
+<h1>DATA STOK GUDANG</h1>
+
+<div class="container">
+
+    <label>Barang (Pilih atau Ketik Sendiri)</label>
+    <input list="barangList" id="nama" placeholder="Pilih atau ketik barang...">
+
+    <datalist id="barangList">
+        <option value="Tiang">
+        <option value="Kabel">
+        <option value="HDPE">
+        <option value="Pipa PVC">
+    </datalist>
+
+    <label>Keterangan</label>
+    <select id="jenis">
+        <option value="Masuk">Masuk</option>
+        <option value="Keluar">Keluar</option>
+    </select>
+
+    <label>Jumlah</label>
+    <input type="number" id="jumlah" min="1">
+
+    <label>Tanggal</label>
+    <input type="date" id="tanggal">
+
+    <button id="prosesBtn">Proses</button>
+    <button id="pdfBtn" class="pdf-btn">Export PDF</button>
+
+    <div class="stok-box">
+        <h3>Stok Saat Ini</h3>
+        <div id="stokList"></div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Barang</th>
+                <th>Keterangan</th>
+                <th>Jumlah</th>
+                <th>Stok Awal</th>
+                <th>Stok Akhir</th>
+                <th>Tanggal</th>
+            </tr>
+        </thead>
+        <tbody id="riwayat"></tbody>
+    </table>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
